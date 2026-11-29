@@ -17,14 +17,14 @@ def crear_videojuegos(videojuegos):
 
     lista_videojuegos = []
     for i in range(videojuegos):
-        nombre = input("Ingrese nombre del videojuego: ")
+        nombre = input("Ingrese el nombre del videojuego: ")
         lista_videojuegos.append(nombre)
     return lista_videojuegos
 
 def crear_paises(paises):
     lista_paises = []
     for i in range(paises):
-        nombre = input("Ingrese nombre del pais: ")
+        nombre = input("Ingrese el nombre del pais: ")
         lista_paises.append(nombre)
         
     return lista_paises
@@ -84,15 +84,17 @@ def titulo_mas_vendido_total (ventas, lista_videojuegos):
             print(f"{lista_videojuegos[i]} - {mayor} unidades")
 
 def titulo_mas_vendido_por_pais(ventas, lista_videojuegos, lista_paises):
-    print("\n=== TÍTULO MÁS VENDIDO POR PAÍS ===")
+    print()
+    print("=== TÍTULO MÁS VENDIDO POR PAÍS ===")
+    print()
     for c in range(len(lista_paises)):
         mayor = ventas[0][c]
         for f in range(1, len(ventas)):
             if ventas[f][c] > mayor:
                 mayor = ventas[f][c]
-        
-        print(f"\nPaís: {lista_paises[c]}")
-        
+        print()
+        print(f"País: {lista_paises[c]}")
+        print()
         for f in range(len(ventas)):
             if ventas [f][c] == mayor:
                 print(f"{lista_videojuegos[f]} - {mayor} unidades")
@@ -128,8 +130,8 @@ def mostrar_ranking(ventas, lista_videojuegos):
                 aux = nombres[j]
                 nombres[j] = nombres[j + 1]
                 nombres[j + 1] = aux
-                
-    print("\n=== RANKING DE VIDEOJUEGOS ===")
+    print()        
+    print("=== RANKING DE VIDEOJUEGOS ===")
     print("Método utilizado: ORDENAMIENTO BURBUJA")
     print()
     
@@ -182,7 +184,55 @@ def consultar_ventas(ventas, lista_videojuegos, lista_paises):
         print(f"Unidades vendidas: {ventas[fila][columna]}")
         
 def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
-    pass
+
+    print("========================================")
+    print("       INTERCAMBIO DE VENTAS")
+    print("========================================")
+    print()
+    print("VIDEOJUEGOS DISPONIBLES:")
+    print()
+    for i in range(len(lista_videojuegos)):
+        print(f"{i + 1}.{lista_videojuegos[i]}")
+    print()
+    print("PAISES DISPONIBLES:")
+    print()
+    for c in range(len(lista_paises)):
+        print(f"{c + 1}.{lista_paises[c]}")
+    print()
+    videojuego1 = int(input("\nSeleccione el primer videojuego: "))
+
+    videojuego2 = int(input("Seleccione el segundo videojuego: "))
+
+    pais = int(input("Seleccione el pais: ")) 
+    
+    while videojuego1 < 1 or videojuego1 > len(lista_videojuegos):
+        print("Videojuego incorrecto, intenta nuevamente.")
+        videojuego1 = int(input("Seleccione el primer videojuego: "))
+
+
+    while videojuego2 < 1 or videojuego2 > len(lista_videojuegos) or videojuego2 == videojuego1:
+        print("Seleccione un videojuego valido o diferente al primero.")
+        videojuego2 = int(input("Seleccione el segundo videojuego: "))
+        
+    while pais < 1 or pais > len(lista_paises):
+        print("Pais incorrect, intenta nuevamente.")
+        pais = int(input("Seleccione el pais: "))
+        
+    fila1 = videojuego1 - 1
+    fila2 = videojuego2 - 1
+    columna = pais - 1
+    
+    aux = ventas[fila1][columna]
+
+    ventas[fila1][columna] = ventas[fila2][columna]
+
+    ventas[fila2][columna] = aux
+    print()
+    print("INTERCAMBIO REALIZADO CORRECTAMENTE")
+    print()
+    print(f"{lista_videojuegos[fila1]}: {ventas[fila1][columna]} unidades")
+    print()
+    print(f"{lista_videojuegos[fila2]}: {ventas[fila2][columna]} unidades")
 
 def acumulado_recursivo(fila, posicion):
     if posicion == len(fila):
@@ -199,9 +249,9 @@ def reporte_recursivo(ventas, lista_videojuegos):
         print(f"{lista_videojuegos[i]} - {total} unidades")
 
 def mostrar_menu ():
-    print("="*40)
+    print("========================================")
     print("     SISTEMA DE MONITOREO DE VENTAS     ")
-    print("="*40)
+    print("========================================")
     print()
     print("1. Mostrar matriz de ventas")
     print("2. Titulo mas vendido en total")
@@ -219,9 +269,9 @@ def mostrar_menu ():
     return opcion
 
 def main():
-    print("-"*40)
+    print("----------------------------------------")
     print("      CAPACIDAD MÁXIMA DEL SISTEMA      ")
-    print("-"*40)
+    print("----------------------------------------")
     print(f"Videojuegos: {max_videojuegos}")
     print(f"Países: {max_paises}")
     
