@@ -286,7 +286,7 @@ def main():
     
     lista_videojuegos = crear_videojuegos(videojuegos)
 
-    lista_paises = crear_paises_vg(paises)
+    lista_paises = crear_paises(paises)
 
     ventas = generar_ventas(videojuegos, paises)
     
