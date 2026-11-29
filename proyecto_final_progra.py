@@ -192,7 +192,7 @@ def main():
     videojuegos = int(input("Ingrese la cantidad de videojuegos: "))
     paises = int(input("Ingrese la cantidad de paises: "))
     
-    videojuegos, paises = cantidad_min_max(videojuegos)
+    videojuegos, paises = cantidad_min_max(videojuegos, paises)
     
     print("\nConfiguración completada.")
     print(f"Videojuegos registrados: {videojuegos}")
