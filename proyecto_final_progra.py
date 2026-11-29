@@ -260,7 +260,7 @@ def mostrar_menu ():
     print("5. Ranking de titulos (metodo: Burbuja)")
     print("6. Consultar ventas de un titulo en un pais")
     print("7. Intercambiar ventas de dos titulos en un pais")
-    print("8. Funcionalidad recursiva")
+    print("8. Hallar el acomulado (recursivo)")
     print("9. Salir")
     print()
     
