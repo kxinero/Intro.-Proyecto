@@ -144,22 +144,43 @@ def buscar_titulo(nombre, lista_videojuegos):
     return posicion
 
 def consultar_ventas(ventas, lista_videojuegos, lista_paises):
-    print("="*40)
+    
+    print("========================================")
     print("CONSULTAR VENTAS DE UN TITULO EN UN PAIS")
-    print("="*40)
+    print("========================================")
 
     nombre_juego = input("Ingrese el nombre del videojuego: ")
-    nombre_pais = input("Ingresar el nombre del pais: ")
+
     fila = buscar_titulo(nombre_juego, lista_videojuegos)
-    columna = buscar_titulo(nombre_pais, lista_paises)
+
     if fila == -1:
         print("El videojuego no existe")
+
     else:
-        if columna == -1:
-            print("El pais no existe")
-        else:
-            print(f"{lista_videojuegos[fila]} - {lista_paises[columna]}: {ventas[fila][columna]}: unidades")
-            
+        print()
+        print("PAISES DISPONIBLES:")
+        print()
+        
+        for c in range(len(lista_paises)):
+            print(f"{c + 1} . {lista_paises[c]}")
+        print()
+        numero_pais = int(input("Seleccione el numero del pais: "))
+
+        while numero_pais < 1 or numero_pais > len(lista_paises):
+            print("Pais incorrecto, intenta de nuevo.")
+            numero_pais = int(input("Ingrese el numero del pais: "))
+
+        columna = numero_pais - 1
+        print()
+        print("==========================================")
+        print("           VENTAS ENCONTRADAS             ")
+        print("==========================================")
+        print()
+        
+        print(f"Videojuego: {lista_videojuegos[fila]}")
+        print(f"Pais: {lista_paises[columna]}")
+        print(f"Unidades vendidas: {ventas[fila][columna]}")
+        
 def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
     pass
 
