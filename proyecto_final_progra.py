@@ -2,7 +2,6 @@ from random import randint
 
 max_videojuegos = 60
 max_paises = 12
-VERSION_SISTEMA = "VG-26.2"
 
 def cantidad_min_max(videojuegos, paises):
     while videojuegos <= 0 or videojuegos > max_videojuegos:
@@ -182,8 +181,6 @@ def mostrar_menu ():
     print("="*40)
     print("     SISTEMA DE MONITOREO DE VENTAS     ")
     print("="*40)
-    
-    print(f"Versión: {VERSION_SISTEMA}")
     print()
     print("1. Mostrar matriz de ventas")
     print("2. Titulo mas vendido en total")
