@@ -2,13 +2,12 @@ from random import randint
 
 max_videojuegos = 60
 max_paises = 12
+VERSION_SISTEMA = "VG-26.2"
 
-def cantidad_min_max(videojuegos):
+def cantidad_min_max(videojuegos, paises):
     while videojuegos <= 0 or videojuegos > max_videojuegos:
         print("Cantidad incorrecta, intenta nuevamente.")
         videojuegos = int(input("Ingrese la cantidad de videojuegos: "))
-
-    paises = int(input("Ingrese la cantidad de paises: "))
 
     while paises <= 0 or paises > max_paises:
         print("Cantidad incorrecta, intenta nuevamente.")
@@ -79,7 +78,7 @@ def titulo_mas_vendido_total (ventas, lista_videojuegos):
         if totales [i] > mayor:
             mayor = totales[i]
     
-    print("\n=== TÍTULO MÁS VENDIDO EN TOTAL ===")
+    print("=== TÍTULO MÁS VENDIDO EN TOTAL ===")
     
     for i in range(len(totales)):
         if totales[i] == mayor:
@@ -100,7 +99,7 @@ def titulo_mas_vendido_por_pais(ventas, lista_videojuegos, lista_paises):
                 print(f"{lista_videojuegos[f]} - {mayor} unidades")
 
 def pais_menor_ventas_titulo(ventas, lista_videojuegos, lista_paises):
-    print("\n=== PAÍS CON MENOS VENTAS POR TÍTULO ===")
+    print("=== PAÍS CON MENOS VENTAS POR TÍTULO ===")
     
     for f in range(len(ventas)):
         menor = ventas[f][0]
@@ -140,15 +139,15 @@ def mostrar_ranking(ventas, lista_videojuegos):
 
 def buscar_titulo(nombre, lista_videojuegos):
     posicion = -1
-    for i in range(0, len(lista_videojuegos)):
+    for i in range(len(lista_videojuegos)):
         if lista_videojuegos[i] == nombre:
-            posicion = 1
+            posicion = i
     return posicion
 
 def consultar_ventas(ventas, lista_videojuegos, lista_paises):
-    print("="*15)
+    print("="*40)
     print("CONSULTAR VENTAS DE UN TITULO EN UN PAIS")
-    print("="*15)
+    print("="*40)
 
     nombre_juego = input("Ingrese el nombre del videojuego: ")
     nombre_pais = input("Ingresar el nombre del pais: ")
@@ -161,7 +160,7 @@ def consultar_ventas(ventas, lista_videojuegos, lista_paises):
             print("El pais no existe")
         else:
             print(f"{lista_videojuegos[fila]} - {lista_paises[columna]}: {ventas[fila][columna]}: unidades")
-
+            
 def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
     pass
 
@@ -172,7 +171,7 @@ def acumulado_recursivo(fila, posicion):
     return fila[posicion] + acumulado_recursivo(fila, posicion + 1)
 
 def reporte_recursivo(ventas, lista_videojuegos):
-    print("\n=== REPORTE RECURSIVO DE VENTAS ===")
+    print("=== REPORTE RECURSIVO DE VENTAS ===")
     
     for i in range(len(ventas)):
         total = acumulado_recursivo(ventas[i], 0)
@@ -180,9 +179,9 @@ def reporte_recursivo(ventas, lista_videojuegos):
         print(f"{lista_videojuegos[i]} - {total} unidades")
 
 def mostrar_menu ():
-    print("========================================")
+    print("="*40)
     print("     SISTEMA DE MONITOREO DE VENTAS     ")
-    print("========================================")
+    print("="*40)
     
     print(f"Versión: {VERSION_SISTEMA}")
     print()
@@ -202,13 +201,14 @@ def mostrar_menu ():
     return opcion
 
 def main():
-    print("----------------------------------------")
+    print("-"*40)
     print("      CAPACIDAD MÁXIMA DEL SISTEMA      ")
-    
+    print("-"*40)
     print(f"Videojuegos: {max_videojuegos}")
     print(f"Países: {max_paises}")
     
     videojuegos = int(input("Ingrese la cantidad de videojuegos: "))
+    paises = int(input("Ingrese la cantidad de paises: "))
     
     videojuegos, paises = cantidad_min_max(videojuegos, paises)
     
@@ -222,9 +222,9 @@ def main():
 
     ventas = generar_ventas(videojuegos, paises)
     
-    print("\nVIDEOJUEGOS REGISTRADOS:")
+    print("VIDEOJUEGOS REGISTRADOS:")
     print(lista_videojuegos)
-    print("\nPAÍSES REGISTRADOS:")
+    print("PAÍSES REGISTRADOS:")
     print(lista_paises)
     
     print(" ")
@@ -237,32 +237,41 @@ def main():
         
         if opcion == 1:
             mostrar_ventas(ventas, lista_videojuegos, lista_paises)
-            
+            print(" ")
         elif opcion == 2:
             titulo_mas_vendido_total(ventas, lista_videojuegos)
-        
+            print(" ")
+
         elif opcion == 3:
             titulo_mas_vendido_por_pais(ventas, lista_videojuegos, lista_paises)
-        
+            print(" ")
+
         elif opcion == 4: 
             pais_menor_ventas_titulo(ventas, lista_videojuegos, lista_paises)
-            
+            print(" ")
+
         elif opcion == 5: 
             mostrar_ranking(ventas, lista_videojuegos)
-        
+            print(" ")
+
         elif opcion == 6:
             consultar_ventas(ventas, lista_videojuegos, lista_paises)
-    
+            print(" ")
+
         elif opcion == 7: 
             intercambiar_ventas(ventas, lista_videojuegos, lista_paises)
-        
+            print(" ")
+
         elif opcion == 8:
             reporte_recursivo(ventas, lista_videojuegos)
-        
+            print(" ")
+
         elif opcion == 9:
             print("SE CERRÓ EL PROGRAMA CORRECTAMENTE")
-        
+            print(" ")
+
         else:
             print("Opción incorrecta. Seleccione entre 1 y 9")
-            
+            print(" ")
+
 main()
