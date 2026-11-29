@@ -21,7 +21,7 @@ def crear_videojuegos(videojuegos):
         lista_videojuegos.append(nombre)
     return lista_videojuegos
 
-def crear_paises_vg(paises):
+def crear_paises(paises):
     lista_paises = []
     for i in range(paises):
         nombre = input("Ingrese nombre del pais: ")
