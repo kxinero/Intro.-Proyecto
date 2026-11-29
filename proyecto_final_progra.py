@@ -121,13 +121,13 @@ def mostrar_ranking(ventas, lista_videojuegos):
     for i in range(len(totales) - 1):
         for j in range(len(totales) - 1 - i):
             if totales[j] < totales [j + 1]:
-                auxiliar = totales[j]
+                aux = totales[j]
                 totales[j] = totales[j + 1]
-                totales[j + 1] = auxiliar
+                totales[j + 1] = aux
                 
-                auxiliar = nombres[j]
+                aux = nombres[j]
                 nombres[j] = nombres[j + 1]
-                nombres[j + 1] = auxiliar
+                nombres[j + 1] = aux
                 
     print("\n=== RANKING DE VIDEOJUEGOS ===")
     print("Método utilizado: ORDENAMIENTO BURBUJA")
