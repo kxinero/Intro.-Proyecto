@@ -139,10 +139,28 @@ def mostrar_ranking(ventas, lista_videojuegos):
         print(f"{i + 1}. {nombres[i]} - {totales[i]} unidades")
 
 def buscar_titulo(nombre, lista_videojuegos):
-    pass
+    posicion = -1
+    for i in range(0, len(lista_videojuegos)):
+        if lista_videojuegos[i] == nombre:
+            posicion = 1
+    return posicion
 
 def consultar_ventas(ventas, lista_videojuegos, lista_paises):
-    pass
+    print("="*15)
+    print("CONSULTAR VENTAS DE UN TITULO EN UN PAIS")
+    print("="*15)
+
+    nombre_juego = input("Ingrese el nombre del videojuego: ")
+    nombre_pais = input("Ingresar el nombre del pais: ")
+    fila = buscar_titulo(nombre_juego, lista_videojuegos)
+    columna = buscar_titulo(nombre_pais, lista_paises)
+    if fila == -1:
+        print("El videojuego no existe")
+    else:
+        if columna == -1:
+            print("El pais no existe")
+        else:
+            print(f"{lista_videojuegos[fila]} - {lista_paises[columna]}: {ventas[fila][columna]}: unidades")
 
 def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
     pass
