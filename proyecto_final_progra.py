@@ -2,12 +2,13 @@ from random import randint
 
 max_videojuegos = 60
 max_paises = 12
-VERSION_SISTEMA = "VG-26.2"
 
-def cantidad_min_max(videojuegos, paises):
+def cantidad_min_max(videojuegos):
     while videojuegos <= 0 or videojuegos > max_videojuegos:
         print("Cantidad incorrecta, intenta nuevamente.")
         videojuegos = int(input("Ingrese la cantidad de videojuegos: "))
+
+    paises = int(input("Ingrese la cantidad de paises: "))
 
     while paises <= 0 or paises > max_paises:
         print("Cantidad incorrecta, intenta nuevamente.")
@@ -190,11 +191,10 @@ def main():
     print(f"Países: {max_paises}")
     
     videojuegos = int(input("Ingrese la cantidad de videojuegos: "))
-    paises = int(input("Ingrese la cantidad de paises: "))
     
     videojuegos, paises = cantidad_min_max(videojuegos, paises)
     
-    print("\nConfiguración completada.")
+    print("Configuración completada.")
     print(f"Videojuegos registrados: {videojuegos}")
     print(f"Países registrados: {paises}")
     
