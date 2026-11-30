@@ -319,7 +319,7 @@ def mostrar_menu ():
     print("5. Ranking de títulos (método: Burbuja)")
     print("6. Consultar ventas de un título en un país")
     print("7. Intercambiar ventas de dos títulos en un país")
-    print("8. Hallar el acumulado (recursivo)")
+    print("8. Verificación recursiva de los totales")
     print("9. Salir")
     print()
     
