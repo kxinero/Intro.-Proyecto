@@ -200,7 +200,7 @@ def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
     for c in range(len(lista_paises)):
         print(f"{c + 1}.{lista_paises[c]}")
     print()
-    videojuego1 = int(input("\nSeleccione el primer videojuego: "))
+    videojuego1 = int(input("Seleccione el primer videojuego: "))
 
     videojuego2 = int(input("Seleccione el segundo videojuego: "))
 
