@@ -1,7 +1,7 @@
 from random import randint
 
 max_videojuegos = 60
-max_paises = 12 
+max_paises = 12
 
 def cantidad_min_max(videojuegos, paises):
     while videojuegos <= 0 or videojuegos > max_videojuegos:
@@ -39,6 +39,17 @@ def generar_ventas(videojuegos, paises):
         ventas.append(fila)
         
     return ventas
+
+def copiar_matriz(ventas):
+    copia = []
+    
+    for f in range(len(ventas)):
+        fila = []
+        for c in range(len(ventas[f])):
+            fila.append(ventas[f][c])
+        copia.append(fila)
+        
+    return copia
 
 def mostrar_ventas(ventas, lista_videojuegos, lista_paises):
     ancho = 15
@@ -241,13 +252,60 @@ def acumulado_recursivo(fila, posicion):
     
     return fila[posicion] + acumulado_recursivo(fila, posicion + 1)
 
-def reporte_recursivo(ventas, lista_videojuegos):
-    print("=== REPORTE RECURSIVO DE VENTAS ===")
+def total_general_recursivo(ventas, posicion):
+    if posicion == len(ventas):
+        return 0
     
-    for i in range(len(ventas)):
-        total = acumulado_recursivo(ventas[i], 0)
-        
-        print(f"{lista_videojuegos[i]} - {total} unidades")
+    return acumulado_recursivo(ventas[posicion], 0) + total_general_recursivo(ventas, posicion + 1)
+    
+def reporte_recursivo(ventas, ventas_originales, lista_videojuegos):
+   
+   print("========================================")
+   print("       REPORTE RECURSIVO DE VENTAS")
+   print("========================================")
+
+   print()
+   print("COMPARACIÓN DE TOTALES POR VIDEOJUEGO")
+   print()
+
+   for i in range(len(ventas)):
+
+       total_original = acumulado_recursivo(ventas_originales[i], 0)
+
+       total_actual = acumulado_recursivo(ventas[i], 0)
+
+       print(f"Videojuego: {lista_videojuegos[i]}")
+       print(f"Total original: {total_original} unidades")
+       print(f"Total actual:   {total_actual} unidades")
+
+       if total_original != total_actual:
+           print("Estado: EL TOTAL SE HA MODIFICADO")
+       else:
+           print("Estado: EL TOTAL NO PRESENTA CAMBIOS")
+
+       print("----------------------------------------")
+
+   total_original_general = total_general_recursivo(ventas_originales, 0)
+
+   total_actual_general = total_general_recursivo(ventas, 0)
+
+   print()
+   print("========================================")
+   print("          COMPROBACIÓN GENERAL")
+   print("========================================")
+   print()
+
+   print(f"Total general original: {total_original_general}")
+   print(f"Total general actual:   {total_actual_general}")
+
+   if total_original_general == total_actual_general:
+       print()
+       print("VERIFICACIÓN CORRECTA")
+       print("El intercambio no perdió ni duplicó registros.")
+   else:
+       print()
+       print("ADVERTENCIA: Los totales generales son diferentes.")
+
 
 def mostrar_menu ():
     print("========================================")
@@ -291,6 +349,9 @@ def main():
 
     ventas = generar_ventas(videojuegos, paises)
     
+    #GUARDAR LA MATRIZ ORIGINAL ANTES DE CUALQUIER INTERCAMBIO
+    ventas_originales = copiar_matriz(ventas)
+    
     print("VIDEOJUEGOS REGISTRADOS:")
     print(lista_videojuegos)
     print("PAÍSES REGISTRADOS:")
@@ -332,7 +393,7 @@ def main():
             print(" ")
 
         elif opcion == 8:
-            reporte_recursivo(ventas, lista_videojuegos)
+            reporte_recursivo(ventas, ventas_originales,lista_videojuegos)
             print(" ")
 
         elif opcion == 9:
