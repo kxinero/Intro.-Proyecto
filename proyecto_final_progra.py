@@ -10,7 +10,7 @@ def cantidad_min_max(videojuegos, paises):
 
     while paises <= 0 or paises > max_paises:
         print("Cantidad incorrecta, intenta nuevamente.")
-        paises = int(input("Ingrese la cantidad de paises: "))
+        paises = int(input("Ingrese la cantidad de países: "))
     return videojuegos, paises
 
 def crear_videojuegos(videojuegos):
@@ -24,7 +24,7 @@ def crear_videojuegos(videojuegos):
 def crear_paises(paises):
     lista_paises = []
     for i in range(paises):
-        nombre = input("Ingrese el nombre del pais: ")
+        nombre = input("Ingrese el nombre del país: ")
         lista_paises.append(nombre)
         
     return lista_paises
@@ -46,17 +46,17 @@ def mostrar_ventas(ventas, lista_videojuegos, lista_paises):
     print("================ MATRIZ DE VENTAS ================")
     print()
     
-    print("VIDEOJUEGO". center(ancho), end="")
+    print(f"{'VIDEOJUEGO':<{ancho}}", end="")
     
     for pais in lista_paises:
-        print(pais.center(ancho), end=" ")
+        print(f"{pais:<{ancho}}", end=" ")
     print()
     print("-" * ancho * (len(lista_paises) + 1))
     
     for f in range(len(lista_videojuegos)):
-        print(lista_videojuegos[f].center(ancho), end=" ")
+        print(f"{lista_videojuegos[f]:<{ancho}}", end=" ")
         for c in range(len(lista_paises)):
-            print(str(ventas[f][c]).center(ancho), end=" ")
+            print(f"{ventas[f][c]:<{ancho}}", end=" ")
         print()
     
 def calcular_totales(ventas):
@@ -107,7 +107,8 @@ def pais_menor_ventas_titulo(ventas, lista_videojuegos, lista_paises):
         for c in range(1, len(ventas[f])):
             if ventas [f][c] < menor:
                 menor = ventas [f][c]
-        print(f"\nVideojuego: {lista_videojuegos[f]}")
+        print()
+        print(f"Videojuego: {lista_videojuegos[f]}")
         
         for c in range(len(ventas[f])):
             if ventas[f][c] == menor:
@@ -160,17 +161,17 @@ def consultar_ventas(ventas, lista_videojuegos, lista_paises):
 
     else:
         print()
-        print("PAISES DISPONIBLES:")
+        print("PAÍSES DISPONIBLES:")
         print()
         
         for c in range(len(lista_paises)):
             print(f"{c + 1} . {lista_paises[c]}")
         print()
-        numero_pais = int(input("Seleccione el numero del pais: "))
+        numero_pais = int(input("Seleccione el número del país: "))
 
         while numero_pais < 1 or numero_pais > len(lista_paises):
-            print("Pais incorrecto, intenta de nuevo.")
-            numero_pais = int(input("Ingrese el numero del pais: "))
+            print("País incorrecto, intenta nuevamente.")
+            numero_pais = int(input("Ingrese el numero del país: "))
 
         columna = numero_pais - 1
         print()
@@ -180,7 +181,7 @@ def consultar_ventas(ventas, lista_videojuegos, lista_paises):
         print()
         
         print(f"Videojuego: {lista_videojuegos[fila]}")
-        print(f"Pais: {lista_paises[columna]}")
+        print(f"País: {lista_paises[columna]}")
         print(f"Unidades vendidas: {ventas[fila][columna]}")
         
 def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
@@ -194,7 +195,7 @@ def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
     for i in range(len(lista_videojuegos)):
         print(f"{i + 1}.{lista_videojuegos[i]}")
     print()
-    print("PAISES DISPONIBLES:")
+    print("PAÍSES DISPONIBLES:")
     print()
     for c in range(len(lista_paises)):
         print(f"{c + 1}.{lista_paises[c]}")
@@ -203,7 +204,7 @@ def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
 
     videojuego2 = int(input("Seleccione el segundo videojuego: "))
 
-    pais = int(input("Seleccione el pais: ")) 
+    pais = int(input("Seleccione el país: ")) 
     
     while videojuego1 < 1 or videojuego1 > len(lista_videojuegos):
         print("Videojuego incorrecto, intenta nuevamente.")
@@ -211,11 +212,11 @@ def intercambiar_ventas(ventas, lista_videojuegos, lista_paises):
 
 
     while videojuego2 < 1 or videojuego2 > len(lista_videojuegos) or videojuego2 == videojuego1:
-        print("Seleccione un videojuego valido o diferente al primero.")
+        print("Seleccione un videojuego válido o diferente al primero.")
         videojuego2 = int(input("Seleccione el segundo videojuego: "))
         
     while pais < 1 or pais > len(lista_paises):
-        print("Pais incorrect, intenta nuevamente.")
+        print("País incorrecto, intenta nuevamente.")
         pais = int(input("Seleccione el pais: "))
         
     fila1 = videojuego1 - 1
@@ -254,17 +255,17 @@ def mostrar_menu ():
     print("========================================")
     print()
     print("1. Mostrar matriz de ventas")
-    print("2. Titulo mas vendido en total")
-    print("3. Titulo mas vendido por pais")
-    print("4. Pais con menos ventas por titulo")
-    print("5. Ranking de titulos (metodo: Burbuja)")
-    print("6. Consultar ventas de un titulo en un pais")
-    print("7. Intercambiar ventas de dos titulos en un pais")
-    print("8. Hallar el acomulado (recursivo)")
+    print("2. Título más vendido en total")
+    print("3. Título más vendido por país")
+    print("4. País con menos ventas por título")
+    print("5. Ranking de títulos (método: Burbuja)")
+    print("6. Consultar ventas de un título en un país")
+    print("7. Intercambiar ventas de dos títulos en un país")
+    print("8. Hallar el acumulado (recursivo)")
     print("9. Salir")
     print()
     
-    opcion = int(input("Elige una opción (1 - 9): "))
+    opcion = int(input("Elija una opción (1 - 9): "))
     
     return opcion
 
@@ -276,7 +277,7 @@ def main():
     print(f"Países: {max_paises}")
     
     videojuegos = int(input("Ingrese la cantidad de videojuegos: "))
-    paises = int(input("Ingrese la cantidad de paises: "))
+    paises = int(input("Ingrese la cantidad de países: "))
     
     videojuegos, paises = cantidad_min_max(videojuegos, paises)
     
