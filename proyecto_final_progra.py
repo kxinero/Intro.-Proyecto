@@ -1,7 +1,7 @@
 from random import randint
 
 max_videojuegos = 60
-max_paises = 12
+max_paises = 12 
 
 def cantidad_min_max(videojuegos, paises):
     while videojuegos <= 0 or videojuegos > max_videojuegos:
